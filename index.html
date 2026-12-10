@@ -879,34 +879,33 @@
             });
         }
 
-        // REALIZAR PEDIDO POR WHATSAPP
-        function comprarWhatsApp() {
+       // REALIZAR PEDIDO POR WHATSAPP
+function comprarWhatsApp() {
 
-            if (carrito.length === 0) {
-                alert("Agrega productos antes de realizar tu pedido.");
-                return;
-            }
+    if (carrito.length === 0) {
+        alert("Agrega productos antes de realizar tu pedido.");
+        return;
+    }
 
-            let mensaje = "Hola, quiero realizar el siguiente pedido:%0A";
+    let mensaje = "Hola, quiero realizar el siguiente pedido:\n\n";
 
-            carrito.forEach(function(producto) {
+    carrito.forEach(function(producto) {
 
-                mensaje += "- " + producto.nombre +
-                    ": Bs " + producto.precio + "%0A";
+        mensaje += "- " + producto.nombre +
+            ": Bs " + producto.precio + "\n";
 
-            });
+    });
 
-            mensaje += "%0ATotal: Bs " + total;
+    mensaje += "\nTotal: Bs " + total;
 
-            // Cambia este número por tu número de WhatsApp.
-            // Incluye el código de país y área, sin el signo +.
-            let telefono = "59178531911              +";
+    // Número de WhatsApp de Bolivia
+    let telefono = "59178531911";
 
-            let url = "https://wa.me/" + telefono +
-                "?text=" + mensaje;
+    let url = "https://wa.me/" + telefono +
+        "?text=" + encodeURIComponent(mensaje);
 
-            window.open(url, "_blank");
-        }
+    window.open(url, "_blank");
+}
 
     </script>
 
